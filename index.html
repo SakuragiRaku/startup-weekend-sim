@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>週末起業</title>
+    <meta name="description" content="週末だけで起業を疑似体験！アイデアピッチ、チーム結成、開発、最終プレゼンの流れを体験しよう。">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <div class="screen" id="screen-title">
+            <div class="title-content">
+                <div class="title-icon">🚀</div>
+                <h1>週末起業</h1>
+                <p class="subtitle">起業シミュレーション</p>
+                <div class="title-btns">
+                    <button class="btn primary" id="btn-start">はじめる</button>
+                    <button class="btn" id="btn-continue" style="display:none">つづきから</button>
+                    <button class="btn" id="btn-howto">遊び方</button>
+                </div>
+            </div>
+        </div>
+        <div class="screen" id="screen-howto" style="display:none">
+            <div class="howto-content">
+                <h2>遊び方</h2>
+                <div class="howto-steps">
+                    <div class="hw-step"><span class="hw-num">🌙 金曜夜</span><p>テーマ発表 → アイデア選択 → ピッチ → チーム結成</p></div>
+                    <div class="hw-step"><span class="hw-num">☀️ 土曜日</span><p>朝・昼・夜の各時間帯でアクションを選択。顧客インタビュー、開発、ビジネスモデル設計など</p></div>
+                    <div class="hw-step"><span class="hw-num">🌅 日曜日</span><p>最終仕上げ → ピッチ準備 → 審査員への最終プレゼン</p></div>
+                </div>
+                <div class="params-info">
+                    <h3>4つのパラメータ</h3>
+                    <div class="pi-row"><span class="pi-icon">🔧</span><span>製品完成度</span></div>
+                    <div class="pi-row"><span class="pi-icon">📊</span><span>市場理解度</span></div>
+                    <div class="pi-row"><span class="pi-icon">💪</span><span>チーム士気</span></div>
+                    <div class="pi-row"><span class="pi-icon">🎤</span><span>ピッチ力</span></div>
+                </div>
+                <button class="btn" id="btn-back-title">タイトルに戻る</button>
+            </div>
+        </div>
+        <div class="screen" id="screen-game" style="display:none">
+            <div class="game-header">
+                <div class="phase-info"><span class="phase-icon" id="phase-icon">🌙</span><span id="phase-name">金曜夜</span></div>
+                <div class="stats-bar">
+                    <div class="stat"><span class="stat-icon">🔧</span><div class="stat-bar"><div class="stat-fill" id="bar-product" style="width:0%"></div></div><span class="stat-val" id="val-product">0</span></div>
+                    <div class="stat"><span class="stat-icon">📊</span><div class="stat-bar"><div class="stat-fill market" id="bar-market" style="width:0%"></div></div><span class="stat-val" id="val-market">0</span></div>
+                    <div class="stat"><span class="stat-icon">💪</span><div class="stat-bar"><div class="stat-fill morale" id="bar-morale" style="width:70%"></div></div><span class="stat-val" id="val-morale">70</span></div>
+                    <div class="stat"><span class="stat-icon">🎤</span><div class="stat-bar"><div class="stat-fill pitch" id="bar-pitch" style="width:0%"></div></div><span class="stat-val" id="val-pitch">0</span></div>
+                </div>
+            </div>
+            <div class="game-body">
+                <div class="event-panel" id="event-panel">
+                    <div class="event-icon" id="event-icon">💡</div>
+                    <div class="event-text" id="event-text"></div>
+                </div>
+                <div class="choices" id="choices"></div>
+                <div class="team-display" id="team-display" style="display:none"></div>
+            </div>
+        </div>
+        <div class="screen" id="screen-result" style="display:none">
+            <div class="result-content">
+                <div class="result-rank" id="result-rank">🏆</div>
+                <h2 id="result-title">優勝！</h2>
+                <canvas id="radar-chart" width="300" height="300"></canvas>
+                <div class="result-scores" id="result-scores"></div>
+                <div class="result-feedback" id="result-feedback"></div>
+                <div class="result-btns">
+                    <button class="btn primary" id="btn-retry">もう一度プレイ</button>
+                    <button class="btn" id="btn-to-title">タイトルに戻る</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scenarios.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
